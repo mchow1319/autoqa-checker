@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Mobile Layout Preview — MAS AutoQA Lite</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}main{max-width:1100px;margin:auto;padding:24px}input{width:70%;padding:12px;border-radius:8px;border:1px solid #334155}button{padding:12px 18px;border-radius:8px;border:0;background:#f59e0b;font-weight:700;cursor:pointer}.frames{display:flex;gap:16px;overflow-x:auto;padding:16px 0}.frame{background:#fff;border-radius:12px;padding:8px;color:#111}.frame iframe{border:0;height:640px}.note{color:#94a3b8}a{color:#fbbf24}</style></head>
+<body><main><h1>Does your page break on mobile?</h1>
+<p>Paste a public URL to preview it at phone, tablet and desktop widths. This free preview is visual only. For an automatic report with screenshots, overflow and broken-image checks, get <a href="https://mchow1319.gumroad.com/l/auaxnq">MAS AutoQA Lite (US$9.99, 7-day refund)</a>.</p>
+<input id="u" placeholder="https://example.com"><button onclick="go()">Preview</button>
+<p class="note">Some sites block embedding; if a frame stays blank, the site refused preview, not necessarily broken. Windows 11 + Node.js 22+ required for the full tool. Early release 0.1.0-rc.6. It does not repair code or replace manual QA.</p>
+<div class="frames" id="f"></div></main>
+<script>function go(){let u=document.getElementById('u').value.trim();if(!/^https?:\/\//.test(u))u='https://'+u;document.getElementById('f').innerHTML=[390,768,1366].map(w=>`<div class="frame"><b>${w}px</b><br><iframe style="width:${Math.min(w,900)}px" src="${u.replace(/"/g,'&quot;')}"></iframe></div>`).join('')}</script>
+</body></html>
